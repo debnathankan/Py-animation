@@ -1,0 +1,21 @@
+name: Run ASCII Eyes
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f "ASCII eyes/requirement.txt" ]; then pip install -r "ASCII eyes/requirement.txt"; fi
+          if [ -f "ASCII eyes/requirements.txt" ]; then pip install -r "ASCII eyes/requirements.txt"; fi
+      - name: Check script
+        run: ls -la "ASCII eyes"
+        
